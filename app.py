@@ -26,7 +26,11 @@ def index():
         end = dt.datetime(2024, 10, 1)
         
         # Download stock data
-        df = yf.download(stock, start=start, end=end)
+        df = yf.download(stock, start=start, end=end, auto_adjust=False, progress=False, multi_level_index=False)
+        if df.empty:
+            return render_template("index.html", error="No stock data found. Check the ticker symbol and try again.")
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = df.columns.get_level_values(0)
         
         # Descriptive Data
         data_desc = df.describe()
@@ -48,7 +52,7 @@ def index():
         # Prepare data for prediction
         past_100_days = data_training.tail(100)
         final_df = pd.concat([past_100_days, data_testing], ignore_index=True)
-        input_data = scaler.fit_transform(final_df)
+        input_data = scaler.transform(final_df)
         
         x_test, y_test = [], []
         for i in range(100, input_data.shape[0]):
