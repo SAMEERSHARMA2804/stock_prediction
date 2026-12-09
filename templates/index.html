@@ -24,6 +24,7 @@
 <body>
     <div class="container">
         <h1 class="text-center">Stock Trend Prediction</h1>
+        {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
         <form method="POST">
             <div class="mb-3">
                 <label for="stock" class="form-label">Enter Stock Ticker:</label>
