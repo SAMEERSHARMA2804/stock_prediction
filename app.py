@@ -7,6 +7,7 @@ import datetime as dt
 import yfinance as yf
 from sklearn.preprocessing import MinMaxScaler
 import os
+os.makedirs("static", exist_ok=True)
 plt.style.use("fivethirtyeight")
 
 app = Flask(__name__)
