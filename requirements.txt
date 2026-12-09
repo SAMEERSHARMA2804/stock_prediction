@@ -1,0 +1,8 @@
+flask
+gunicorn
+tensorflow>=2.15,<2.20
+numpy
+pandas
+matplotlib
+yfinance
+scikit-learn
