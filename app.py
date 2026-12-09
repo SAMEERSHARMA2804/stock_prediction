@@ -30,6 +30,8 @@ def index():
         df = yf.download(stock, start=start, end=end, auto_adjust=False, progress=False, multi_level_index=False)
         if df.empty:
             return render_template("index.html", error="No stock data found. Check the ticker symbol and try again.")
+        if len(df) < 150:
+            return render_template("index.html", error="Not enough historical data to calculate the 100-day input window. Try a more established ticker.")
         if isinstance(df.columns, pd.MultiIndex):
             df.columns = df.columns.get_level_values(0)
         
